@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PixelPaperbacks</title>
+  <meta name="description" content="A beautiful, accessible online bookstore with a responsive catalog." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📚</text></svg>" />
+
+  <style>
+    :root {
+      --header-bg: #cce4ff;
+      --light-bg: #f9f9f9;
+      --focus-color: #007acc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: sans-serif;
+      background: var(--light-bg);
+      color: #333;
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--header-bg);
+      padding: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .menu-toggle {
+      font-size: 1.5rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    ul.menu {
+      list-style: none;
+      display: none;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    ul.menu li a {
+      text-decoration: none;
+      color: #333;
+      font-weight: bold;
+    }
+
+    ul.menu li a:focus-visible {
+      outline: 2px solid var(--focus-color);
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      padding: 1rem;
+    }
+
+    aside {
+      background: #fff;
+      padding: 1rem;
+      border: 1px solid #ddd;
+    }
+
+    form select, form input[type="search"] {
+      width: 100%;
+      margin-bottom: 1rem;
+      padding: 0.5rem;
+    }
+
+    section.catalog {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    article.book {
+      background: #fff;
+      border: 1px solid #ddd;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    article.book img {
+      width: 100%;
+      height: auto;
+    }
+
+    .price data {
+      font-weight: bold;
+      color: #007acc;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.9rem;
+      color: #777;
+    }
+
+
+    @media (min-width: 576px) {
+      section.catalog {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 768px) {
+      .menu-toggle {
+        display: none;
+      }
+
+      ul.menu {
+        display: flex;
+        flex-direction: row;
+        margin-top: 0;
+      }
+
+      main {
+        grid-template-columns: 1fr 3fr;
+      }
+    }
+
+    @media (min-width: 992px) {
+      section.catalog {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+  </style>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const toggle = document.querySelector(".menu-toggle");
+      const menu = document.querySelector(".menu");
+
+      toggle.addEventListener("click", () => {
+        menu.style.display = menu.style.display === "flex" ? "none" : "flex";
+      });
+    });
+  </script>
+</head>
+
+<body>
+
+  <header>
+    <nav>
+      <h1>PixelPaperbacks</h1>
+      <button class="menu-toggle" aria-label="Toggle navigation menu">☰</button>
+      <ul class="menu">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Catalog</a></li>
+        <li><a href="#">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <noscript>
+    <p style="text-align: center; background: yellow;">This site works without JavaScript, but interactive features may be limited.</p>
+  </noscript>
+
+  <main>
+    <aside>
+      <form>
+        <label for="genre">Genre</label>
+        <select id="genre" name="genre">
+          <option>All</option>
+          <option>Fantasy</option>
+          <option>Romance</option>
+          <option>Mystery</option>
+        </select>
+
+        <label for="price">Price Range</label>
+        <select id="price" name="price">
+          <option>All</option>
+          <option>&lt; $10</option>
+          <option>$10 - $20</option>
+          <option>&gt; $20</option>
+        </select>
+
+        <label for="search">Search</label>
+        <input type="search" id="search" name="search" placeholder="Search books..." />
+      </form>
+    </aside>
+
+    <section class="catalog">
+      <!-- Book 1 -->
+      <article class="book">
+        <img src="./image.png" alt="Cover of Book 1" />
+        <h3>Echoes of Magic</h3>
+        <p>Liam Frost</p>
+        <p class="price"><data value="19.90">$19.90</data></p>
+      </article>
+
+      <!-- Book 2 -->
+      <article class="book">
+        <img src="./image copy.png" alt="Cover of Book 2" />
+        <h3>The Crystal War</h3>
+        <p>Raina Voss</p>
+        <p class="price"><data value="14.99">$14.99</data></p>
+      </article>
+
+      <!-- Book 3 -->
+      <article class="book">
+        <img src="./image copy 2.png" alt="Cover of Book 3" />
+        <h3>Midnight Archive</h3>
+        <p>Harvey Quill</p>
+        <p class="price"><data value="17.50">$17.50</data></p>
+      </article>
+
+      <!-- Book 4 -->
+      <article class="book">
+        <img src="./image copy 3.png" alt="Cover of Book 4" />
+        <h3>Threads of Time</h3>
+        <p>Juno Grey</p>
+        <p class="price"><data value="21.00">$21.00</data></p>
+      </article>
+
+      <!-- Book 5 -->
+      <article class="book">
+        <img src="./image copy 4.png" alt="Cover of Book 5" />
+        <h3>Windswept Isles</h3>
+        <p>Coral Bell</p>
+        <p class="price"><data value="11.25">$11.25</data></p>
+      </article>
+
+      <!-- Book 6 -->
+      <article class="book">
+        <img src="./image copy 5.png" alt="Cover of Book 6" />
+        <h3>Digital Dust</h3>
+        <p>Max Quantum</p>
+        <p class="price"><data value="16.75">$16.75</data></p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+   
+    <p>&copy; 2025 PixelPaperbacks. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
